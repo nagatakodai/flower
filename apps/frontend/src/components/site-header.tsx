@@ -39,6 +39,22 @@ export function SiteHeader() {
                 {t("nav.products")}
               </Link>
             </li>
+            <li className="hidden lg:block">
+              <Link
+                href="/column"
+                className="transition-opacity hover:opacity-70"
+              >
+                {t("nav.column")}
+              </Link>
+            </li>
+            <li className="hidden lg:block">
+              <Link
+                href="/about"
+                className="transition-opacity hover:opacity-70"
+              >
+                {t("nav.about")}
+              </Link>
+            </li>
           </ul>
           <LanguageSwitcher />
         </div>

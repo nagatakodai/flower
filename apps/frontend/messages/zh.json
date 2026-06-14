@@ -9,7 +9,9 @@
   },
   "nav": {
     "home": "首页",
-    "products": "全部商品"
+    "products": "全部商品",
+    "column": "专栏",
+    "about": "关于我们"
   },
   "language": {
     "label": "语言"
@@ -50,8 +52,20 @@
     "description": "您要查找的页面不存在或可能已被移动。",
     "backHome": "返回首页"
   },
+  "column": {
+    "title": "专栏",
+    "metaDescription": "分享盆花的赏玩与养护小贴士的专栏。",
+    "body": "关于盆花的挑选、摆放与养护的专栏文章即将上线，敬请期待。"
+  },
+  "about": {
+    "title": "关于我们",
+    "metaDescription": "关于纯日本国产盆花专门店「晶寿 - SHOJU -」的介绍。",
+    "body": "晶寿 - SHOJU - 是只提供纯日本国产盆花的专门店。在日本市场占有率第一的丰明花卉株式会社及爱知丰明花卉地方批发市场的监修下，我们精选由可信赖的日本本土花农栽培的盆花，用心配送到家。"
+  },
   "footer": {
-    "supervisedBy": "监修：丰明花卉株式会社",
+    "supervisedByLabel": "监修：",
+    "company": "丰明花卉株式会社",
+    "market": "爱知丰明花卉地方批发市场",
     "rights": "© {year} 晶寿 - SHOJU -. 保留所有权利。"
   }
 }
