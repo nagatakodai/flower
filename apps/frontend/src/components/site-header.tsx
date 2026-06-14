@@ -25,7 +25,7 @@ export function SiteHeader() {
         </Link>
 
         <div className="flex shrink-0 items-center gap-3 sm:gap-5">
-          <ul className="flex items-center gap-4 text-base font-medium sm:gap-5">
+          <ul className="hidden items-center gap-4 text-base font-medium sm:flex sm:gap-5">
             <li className="hidden sm:block">
               <Link href="/" className="transition-opacity hover:opacity-70">
                 {t("nav.home")}
