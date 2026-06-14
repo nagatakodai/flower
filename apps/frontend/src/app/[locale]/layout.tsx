@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Noto_Sans_JP } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -6,6 +7,14 @@ import { routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "../globals.css";
+
+// サイト全体のフォントを Noto Sans JP に統一する。
+const notoSansJP = Noto_Sans_JP({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-noto-sans-jp",
+});
 
 type LocaleParams = { locale: string };
 
@@ -27,7 +36,7 @@ export async function generateMetadata({
       process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000",
     ),
     title: {
-      default: t("siteName"),
+      default: `${t("siteName")} | ${t("tagline")}`,
       template: `%s | ${t("siteName")}`,
     },
     description: t("description"),
@@ -52,7 +61,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={notoSansJP.variable}>
       <body className="flex min-h-[100svh] flex-col overflow-x-hidden font-sans antialiased">
         <NextIntlClientProvider>
           <SiteHeader />

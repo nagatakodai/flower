@@ -15,7 +15,11 @@ const config: Config = {
         "primary-foreground": "rgb(var(--primary-foreground) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["system-ui", "sans-serif"],
+        sans: [
+          "var(--font-noto-sans-jp)",
+          "system-ui",
+          "sans-serif",
+        ],
       },
     },
   },

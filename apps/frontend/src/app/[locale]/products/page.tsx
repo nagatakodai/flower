@@ -34,10 +34,15 @@ export default async function ProductsPage({
   const products = await listProducts({ limit: 24 });
 
   return (
-    <section className="py-4">
-      <h1 className="mb-8 text-2xl font-bold tracking-tight sm:text-3xl">
-        {t("heading")}
-      </h1>
+    <section className="py-6 sm:py-10">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          {t("heading")}
+        </h1>
+        <p className="mt-2 text-base text-black/60 dark:text-white/60">
+          {t("metaDescription")}
+        </p>
+      </div>
 
       {products.length === 0 ? (
         <EmptyState

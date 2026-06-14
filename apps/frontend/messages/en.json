@@ -1,6 +1,7 @@
 {
   "metadata": {
     "siteName": "晶寿 - SHOJU -",
+    "tagline": "Japan's largest online shop for potted flowers",
     "description": "100% Japan-grown seasonal potted flowers, raised by domestic growers with care and delivered to your door."
   },
   "common": {
@@ -60,12 +61,19 @@
   "about": {
     "title": "About us",
     "metaDescription": "About 晶寿 - SHOJU -, a specialty store for Japan-grown potted flowers.",
-    "body": "晶寿 - SHOJU - is a specialty store delivering only Japan-grown potted flowers. Under the supervision of Toyoake Kaki Co., Ltd. — the flower market with the largest share in Japan — and the Aichi Toyoake Flower Market, we hand-pick potted plants raised by trusted growers across Japan and deliver them with care."
+    "lead": "Only Japan-grown potted flowers, curated with Japan's largest flower market.",
+    "body": "晶寿 - SHOJU - is a specialty store delivering only Japan-grown potted flowers. Under the supervision of Toyoake Kaki Co., Ltd. — the flower market with the largest share in Japan — and the Aichi Toyoake Flower Market, we hand-pick potted plants raised by trusted growers across Japan and deliver them with care.",
+    "point1Title": "100% domestic",
+    "point1Body": "Every plant is grown by trusted growers in Japan — never imported.",
+    "point2Title": "Market-leading supervision",
+    "point2Body": "Curated under Toyoake Kaki Co., Ltd. and the Aichi Toyoake Flower Market.",
+    "point3Title": "Hand-picked by experts",
+    "point3Body": "Each potted plant is selected by specialists and delivered with care."
   },
   "footer": {
     "supervisedByLabel": "Supervised by ",
     "company": "Toyoake Kaki Co., Ltd.",
     "market": "Aichi Toyoake Flower Market",
-    "rights": "© {year} 晶寿 - SHOJU -. All rights reserved."
+    "rights": "© {year} Shoju LLC"
   }
 }
