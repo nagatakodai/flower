@@ -43,7 +43,7 @@ export default async function AboutPage({
           sizes="(max-width: 768px) 100vw, 1152px"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/55" />
         <div className="relative px-6 py-20 text-center sm:py-28">
           <h1
             className="text-3xl font-bold tracking-tight text-white sm:text-4xl"
