@@ -84,11 +84,49 @@ export async function listProducts(
 }
 
 /**
+ * handle（URL スラッグ）から単一の商品を取得する。
+ * 商品詳細ページ (/products/[handle]) で使用する。見つからない・バックエンドが
+ * 未設定・エラーの場合は null を返し、呼び出し側で 404 を表示できるようにする。
+ */
+export async function getProductByHandle(
+  handle: string,
+): Promise<StoreProduct | null> {
+  if (!MEDUSA_PUBLISHABLE_KEY) {
+    return null;
+  }
+
+  try {
+    const regionId = (await getDefaultRegion())?.id;
+
+    const query: HttpTypes.StoreProductListParams = {
+      handle,
+      limit: 1,
+      fields: "*variants.calculated_price,*images",
+    };
+
+    if (regionId) {
+      query.region_id = regionId;
+    }
+
+    const { products } = await sdk.store.product.list(query);
+    return products?.[0] ?? null;
+  } catch (error) {
+    console.error(
+      `[frontend] handle="${handle}" の商品読み込みに失敗しました:`,
+      error,
+    );
+    return null;
+  }
+}
+
+/**
  * 商品の最安の計算済み価格を表示用に整形する。
  * 価格情報がまったくない場合は undefined を返す。
+ * `locale` を渡すと、その言語の慣習で金額（桁区切りなど）を整形する。
  */
 export function formatProductPrice(
   product: StoreProduct,
+  locale = "en",
 ): string | undefined {
   const prices = (product.variants ?? [])
     .map((variant) => variant.calculated_price)
@@ -110,7 +148,7 @@ export function formatProductPrice(
   const currency = cheapest.currency_code ?? "usd";
 
   try {
-    return new Intl.NumberFormat("en-US", {
+    return new Intl.NumberFormat(locale, {
       style: "currency",
       currency: currency.toUpperCase(),
     }).format(amount);

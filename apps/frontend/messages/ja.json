@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "siteName": "Petal & Pot",
+    "description": "純国産の季節の鉢花を、国内の生産者が丁寧に育ててお届け。日本で最も市場を獲得している豊明花き株式会社監修の鉢花専門オンラインストア。"
+  },
+  "common": {
+    "siteName": "Petal & Pot",
+    "tagline": "純国産の鉢花を、心を込めてお届け"
+  },
+  "nav": {
+    "home": "ホーム",
+    "products": "商品一覧"
+  },
+  "language": {
+    "label": "言語"
+  },
+  "home": {
+    "badge": "純国産・日本育ち",
+    "title": "純国産の鉢花を、心を込めてお届け。",
+    "subtitle": "暮らしを彩る季節の鉢植えを厳選。すべて日本国内の生産者が丁寧に育てた、純国産の鉢花だけをお届けします。",
+    "domestic": "すべての鉢花を、信頼できる国内の生産者が栽培。輸入品は一切扱わない、純国産にこだわっています。",
+    "supervisedBy": "日本で最も市場を獲得している豊明花き株式会社が監修。",
+    "ctaProducts": "商品を見る",
+    "ctaSecondary": "すべての鉢花を見る"
+  },
+  "products": {
+    "title": "鉢花一覧",
+    "metaDescription": "季節の鉢花・花鉢のすべてのラインナップをご覧いただけます。",
+    "heading": "鉢花一覧",
+    "emptyTitle": "表示できる商品がまだありません",
+    "emptyConfigured": "バックエンドから商品を読み込めませんでした。Medusa サーバーが起動していること、設定したセールスチャネルに公開済みの商品があることを確認してください。",
+    "emptyNotConfigured": "フロントエンドはまだバックエンドに接続されていません。環境変数に NEXT_PUBLIC_MEDUSA_BACKEND_URL と NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY を設定してから、再読み込みしてください。",
+    "priceUnavailable": "価格は取得できません",
+    "noImage": "画像なし",
+    "untitled": "名称未設定の商品"
+  },
+  "product": {
+    "backToProducts": "鉢花一覧へ戻る",
+    "addToCart": "カートに入れる",
+    "comingSoon": "オンライン購入は準備中です。",
+    "descriptionHeading": "商品説明",
+    "noDescription": "商品説明はまだありません。",
+    "priceUnavailable": "価格は取得できません",
+    "noImage": "画像なし",
+    "untitled": "名称未設定の商品"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "description": "お探しのページは存在しないか、移動された可能性があります。",
+    "backHome": "ホームに戻る"
+  },
+  "footer": {
+    "supervisedBy": "監修：豊明花き株式会社",
+    "rights": "© {year} Petal & Pot. 無断転載を禁じます。"
+  }
+}

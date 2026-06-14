@@ -13,7 +13,6 @@
     "sourceMap": false,
     "inlineSourceMap": true,
     "outDir": "./.medusa/server",
-    "rootDir": "./src",
     "baseUrl": ".",
     "strict": true,
     "strictPropertyInitialization": false,

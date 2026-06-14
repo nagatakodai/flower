@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "siteName": "Petal & Pot",
+    "description": "纯日本国产应季盆花，由本土花农用心栽培、配送到家。由在日本市场占有率第一的丰明花卉株式会社监修的盆花专门网店。"
+  },
+  "common": {
+    "siteName": "Petal & Pot",
+    "tagline": "纯日本国产，用心栽培送到家"
+  },
+  "nav": {
+    "home": "首页",
+    "products": "全部商品"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "home": {
+    "badge": "纯日本国产",
+    "title": "纯日本国产盆花，用心栽培送到家。",
+    "subtitle": "精选应季盆栽，全部由日本本土花农用心栽培，纯国产盆花，为居家增添色彩，让美丽不止于一季花开。",
+    "domestic": "所有盆花均由日本国内可信花农栽培，坚持纯国产，绝不使用进口花卉。",
+    "supervisedBy": "由在日本市场占有率第一的丰明花卉株式会社监修。",
+    "ctaProducts": "浏览商品",
+    "ctaSecondary": "查看全部盆花"
+  },
+  "products": {
+    "title": "全部盆花",
+    "metaDescription": "浏览我们全部的应季盆花与开花植物。",
+    "heading": "全部盆花",
+    "emptyTitle": "暂时没有可显示的商品",
+    "emptyConfigured": "无法从后端加载商品。请确认 Medusa 服务器正在运行，并且商品已发布到所配置的销售渠道。",
+    "emptyNotConfigured": "前端尚未连接到后端。请在环境变量中设置 NEXT_PUBLIC_MEDUSA_BACKEND_URL 与 NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY，然后重新加载。",
+    "priceUnavailable": "暂无价格",
+    "noImage": "暂无图片",
+    "untitled": "未命名商品"
+  },
+  "product": {
+    "backToProducts": "返回全部盆花",
+    "addToCart": "加入购物车",
+    "comingSoon": "在线购买即将上线。",
+    "descriptionHeading": "商品介绍",
+    "noDescription": "暂无商品介绍。",
+    "priceUnavailable": "暂无价格",
+    "noImage": "暂无图片",
+    "untitled": "未命名商品"
+  },
+  "notFound": {
+    "title": "找不到页面",
+    "description": "您要查找的页面不存在或可能已被移动。",
+    "backHome": "返回首页"
+  },
+  "footer": {
+    "supervisedBy": "监修：丰明花卉株式会社",
+    "rights": "© {year} Petal & Pot. 保留所有权利。"
+  }
+}

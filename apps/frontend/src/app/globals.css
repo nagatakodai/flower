@@ -5,12 +5,17 @@
 :root {
   --background: 255 255 255;
   --foreground: 17 17 17;
+  /* ボタニカルなブランドカラー（エメラルド系のグリーン）。 */
+  --primary: 4 120 87;
+  --primary-foreground: 255 255 255;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: 10 10 10;
     --foreground: 237 237 237;
+    --primary: 52 211 153;
+    --primary-foreground: 6 24 18;
   }
 }
 

@@ -20,6 +20,8 @@
   "dependencies": {
     "@medusajs/admin-sdk": "^2.4.0",
     "@medusajs/cache-redis": "^2.4.0",
+    "@medusajs/cli": "^2.4.0",
+    "@medusajs/dashboard": "^2.4.0",
     "@medusajs/event-bus-local": "^2.4.0",
     "@medusajs/event-bus-redis": "^2.4.0",
     "@medusajs/framework": "^2.4.0",
@@ -37,6 +39,9 @@
     "@swc/core": "^1.10.7",
     "@swc/jest": "^0.2.37",
     "@types/node": "^22.10.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "ts-node": "^10.9.2",
     "typescript": "^5.7.3",
     "vite": "^5.4.11"
   }

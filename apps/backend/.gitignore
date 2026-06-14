@@ -5,6 +5,9 @@ node_modules
 .medusa
 dist
 build
+# 設定のソースは medusa-config.ts。ルート直下にコンパイル済みの
+# medusa-config.js が生成されても（ローカルの .ts を隠さないよう）追跡しない。
+/medusa-config.js
 
 # 環境
 .env

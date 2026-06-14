@@ -30,7 +30,10 @@ const adminDisabled =
  * イベントバス / ワークフローエンジン）のみを明示的に宣言する。Medusa の
  * その他のコマースモジュールはデフォルトのまま読み込まれる。
  */
-const modules: Record<string, unknown> = {}
+const modules: Record<
+  string,
+  { resolve: string; options?: Record<string, unknown> }
+> = {}
 
 if (redisEnabled) {
   modules[Modules.CACHE] = {
