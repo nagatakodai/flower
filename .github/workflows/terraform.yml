@@ -54,9 +54,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # main へのプッシュ時のみ、かつ検証が通過した後に実行されます。これは参考用で、
-    # plan を提示するだけで何も適用しません。
+    # plan を提示するだけで何も適用しません。GCP 認証が必要なため、WIF シークレット
+    # と一緒にリポジトリ変数 GCP_DEPLOY_ENABLED を "true" にしたときだけ実行します
+    # （未設定の間はスキップされ、フォーマット/検証ジョブのみが動きます）。
     needs: validate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.GCP_DEPLOY_ENABLED == 'true' }}
 
     permissions:
       contents: read

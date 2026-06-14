@@ -30,6 +30,12 @@ jobs:
     name: Vercel へのビルドとデプロイ
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Vercel の Git 連携（Root Directory = apps/frontend）を使う場合、この
+    # CI 主導デプロイは不要。使いたい場合のみ、VERCEL_TOKEN / VERCEL_ORG_ID /
+    # VERCEL_PROJECT_ID シークレットを設定し、リポジトリ変数
+    # VERCEL_DEPLOY_ENABLED を "true" にすると有効化される。
+    # 未設定の間はスキップされ（CI は失敗しない）、デプロイは Vercel 連携に任せる。
+    if: ${{ vars.VERCEL_DEPLOY_ENABLED == 'true' }}
 
     steps:
       - name: チェックアウト
