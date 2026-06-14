@@ -20,7 +20,8 @@ function HomeContent() {
 
   return (
     // 左右いっぱい（全幅 / w-screen）のファーストビュー。
-    <section className="relative left-1/2 -mt-8 w-screen -translate-x-1/2 overflow-hidden">
+    // flex-1 で main の残り高さを満たし、トップページは1画面に収める（縦スクロールなし）。
+    <section className="relative left-1/2 -mt-8 flex w-screen flex-1 -translate-x-1/2 flex-col overflow-hidden">
       {/* 背景動画：色鮮やかな花のループ（音声なし・自動再生・スマホ対応）。 */}
       <video
         className="absolute inset-0 h-full w-full object-cover"
@@ -39,8 +40,8 @@ function HomeContent() {
       <div className="absolute inset-0 bg-black/40" />
 
       {/* テキスト：中央ぞろえ・白文字＋影で高コントラスト（高齢の方にも読みやすく）。
-          スマホでは高さ・余白・文字を控えめにして縦長になりすぎないようにする。 */}
-      <div className="relative mx-auto flex min-h-[58svh] max-w-4xl flex-col items-center justify-center gap-4 px-4 py-12 text-center sm:min-h-[72vh] sm:gap-6 sm:py-24">
+          flex-1 でヒーロー全体を満たして上下中央に配置。 */}
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center gap-4 px-4 py-10 text-center sm:gap-6 sm:py-12">
         <span
           className="rounded-full border border-white/50 bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white backdrop-blur sm:px-4 sm:py-1.5 sm:text-sm"
           style={TEXT_SHADOW}

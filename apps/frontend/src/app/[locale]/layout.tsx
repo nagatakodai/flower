@@ -53,10 +53,12 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <body className="min-h-screen overflow-x-hidden font-sans antialiased">
+      <body className="flex min-h-[100svh] flex-col overflow-x-hidden font-sans antialiased">
         <NextIntlClientProvider>
           <SiteHeader />
-          <main className="mx-auto w-full max-w-6xl px-4 py-8">{children}</main>
+          <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8">
+            {children}
+          </main>
           <SiteFooter />
         </NextIntlClientProvider>
       </body>
