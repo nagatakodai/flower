@@ -56,7 +56,7 @@ export default async function ProductDetailPage({
     <article className="py-4">
       <Link
         href="/products"
-        className="inline-flex items-center gap-1 text-sm text-black/60 transition-opacity hover:opacity-70 dark:text-white/60"
+        className="inline-flex items-center gap-1 text-base text-black/70 transition-opacity hover:opacity-70 dark:text-white/70"
       >
         ← {t("backToProducts")}
       </Link>
@@ -115,20 +115,20 @@ export default async function ProductDetailPage({
             <button
               type="button"
               disabled
-              className="w-full rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground opacity-60 sm:w-auto"
+              className="w-full rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground opacity-60 sm:w-auto"
             >
               {t("addToCart")}
             </button>
-            <p className="mt-2 text-xs text-black/50 dark:text-white/50">
+            <p className="mt-2 text-sm text-black/60 dark:text-white/60">
               {t("comingSoon")}
             </p>
           </div>
 
           <div className="border-t border-black/10 pt-5 dark:border-white/15">
-            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-black/60 dark:text-white/60">
+            <h2 className="mb-2 text-base font-semibold uppercase tracking-wide text-black/60 dark:text-white/60">
               {t("descriptionHeading")}
             </h2>
-            <p className="whitespace-pre-line text-sm leading-relaxed text-black/80 dark:text-white/80">
+            <p className="whitespace-pre-line text-base leading-relaxed text-black/80 dark:text-white/80">
               {product.description ?? t("noDescription")}
             </p>
           </div>

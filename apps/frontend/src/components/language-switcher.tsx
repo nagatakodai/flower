@@ -32,7 +32,7 @@ export function LanguageSwitcher() {
         onChange={onSelect}
         disabled={isPending}
         aria-label={t("label")}
-        className="cursor-pointer appearance-none rounded-full border border-black/15 bg-transparent py-1.5 pl-3 pr-8 text-sm font-medium transition-colors hover:bg-black/[0.04] focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-60 dark:border-white/20 dark:hover:bg-white/[0.06]"
+        className="cursor-pointer appearance-none rounded-full border border-black/15 bg-transparent py-2 pl-4 pr-9 text-base font-medium transition-colors hover:bg-black/[0.04] focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-60 dark:border-white/20 dark:hover:bg-white/[0.06]"
       >
         {locales.map((code) => (
           <option key={code} value={code}>

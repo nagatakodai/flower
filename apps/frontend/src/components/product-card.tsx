@@ -43,10 +43,10 @@ export function ProductCard({ product, locale }: ProductCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-4">
-        <h3 className="line-clamp-2 text-sm font-medium">
+        <h3 className="line-clamp-2 text-base font-medium">
           {product.title ?? t("untitled")}
         </h3>
-        <p className="mt-auto pt-2 text-sm font-semibold">
+        <p className="mt-auto pt-2 text-lg font-semibold">
           {price ?? t("priceUnavailable")}
         </p>
       </div>

@@ -22,6 +22,16 @@
 @layer base {
   html {
     color-scheme: light dark;
+    /* 高齢のお客様にも読みやすいよう、スマホでは少し大きめの基準サイズにする。
+       rem 基準なので全体の文字・余白が比例して大きくなる。 */
+    font-size: 18px;
+  }
+
+  /* タブレット・PC では標準サイズに戻す。 */
+  @media (min-width: 640px) {
+    html {
+      font-size: 16px;
+    }
   }
 
   body {
@@ -29,6 +39,8 @@
     color: rgb(var(--foreground));
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    /* 行間を広めにして可読性を上げる。 */
+    line-height: 1.7;
   }
 
   a {

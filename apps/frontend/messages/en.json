@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "siteName": "Petal & Pot",
+    "siteName": "晶寿 - SHOJU -",
     "description": "100% Japan-grown seasonal potted flowers, raised by domestic growers with care and delivered to your door."
   },
   "common": {
-    "siteName": "Petal & Pot",
+    "siteName": "晶寿 - SHOJU -",
     "tagline": "Japan-grown potted flowers, delivered with care"
   },
   "nav": {
@@ -16,6 +16,7 @@
   },
   "home": {
     "badge": "100% grown in Japan",
+    "heroAlt": "An older couple tending plants together in their garden",
     "title": "Japan-grown potted flowers, delivered with care.",
     "subtitle": "A curated collection of seasonal potted plants, raised entirely by growers here in Japan to brighten your home and last well beyond a single bloom.",
     "domestic": "Every plant is cultivated by trusted growers in Japan — purely domestic, never imported.",
@@ -51,6 +52,6 @@
   },
   "footer": {
     "supervisedBy": "Supervised by Toyoake Kaki Co., Ltd.",
-    "rights": "© {year} Petal & Pot. All rights reserved."
+    "rights": "© {year} 晶寿 - SHOJU -. All rights reserved."
   }
 }

@@ -70,8 +70,8 @@ function EmptyState({
 }) {
   return (
     <div className="rounded-lg border border-dashed border-black/15 p-10 text-center dark:border-white/20">
-      <p className="text-lg font-medium">{title}</p>
-      <p className="mx-auto mt-2 max-w-md text-sm text-black/60 dark:text-white/60">
+      <p className="text-xl font-medium">{title}</p>
+      <p className="mx-auto mt-2 max-w-md text-base text-black/60 dark:text-white/60">
         {message}
       </p>
     </div>
