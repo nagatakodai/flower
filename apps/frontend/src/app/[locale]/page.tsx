@@ -42,13 +42,6 @@ function HomeContent() {
       {/* テキスト：中央ぞろえ・白文字＋影で高コントラスト（高齢の方にも読みやすく）。
           flex-1 でヒーロー全体を満たして上下中央に配置。 */}
       <div className="relative mx-auto flex w-full max-w-[1700px] flex-1 flex-col items-center justify-center gap-4 px-4 py-10 text-center sm:gap-6 sm:py-12">
-        <span
-          className="rounded-full border border-white/50 bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white backdrop-blur sm:px-4 sm:py-1.5 sm:text-sm"
-          style={TEXT_SHADOW}
-        >
-          {t("badge")}
-        </span>
-
         <h1
           className="text-3xl font-bold leading-snug tracking-tight text-white sm:text-5xl lg:text-6xl 2xl:whitespace-nowrap"
           style={TEXT_SHADOW}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { ProductCard } from "@/components/product-card";
 import { listProducts } from "@/lib/products";
 import { MEDUSA_PUBLISHABLE_KEY } from "@/lib/medusa";
@@ -31,6 +32,7 @@ export default async function ProductsPage({
   setRequestLocale(locale);
 
   const t = await getTranslations("products");
+  const tNav = await getTranslations("nav");
   const products = await listProducts({ limit: 24 });
 
   return (
@@ -46,13 +48,13 @@ export default async function ProductsPage({
 
       {products.length === 0 ? (
         <EmptyState
-          configured={Boolean(MEDUSA_PUBLISHABLE_KEY)}
           title={t("emptyTitle")}
           message={
             MEDUSA_PUBLISHABLE_KEY
               ? t("emptyConfigured")
               : t("emptyNotConfigured")
           }
+          aboutLabel={tNav("about")}
         />
       ) : (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -68,17 +70,27 @@ export default async function ProductsPage({
 function EmptyState({
   title,
   message,
+  aboutLabel,
 }: {
-  configured: boolean;
   title: string;
   message: string;
+  aboutLabel: string;
 }) {
   return (
-    <div className="rounded-lg border border-dashed border-black/15 p-10 text-center dark:border-white/20">
-      <p className="text-xl font-medium">{title}</p>
-      <p className="mx-auto mt-2 max-w-md text-base text-black/60 dark:text-white/60">
+    <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-primary/30 bg-primary/[0.03] px-6 py-16 text-center">
+      <span aria-hidden="true" className="text-5xl">
+        🌱
+      </span>
+      <p className="text-xl font-medium text-primary">{title}</p>
+      <p className="mx-auto max-w-md text-base leading-relaxed text-black/70 dark:text-white/70">
         {message}
       </p>
+      <Link
+        href="/about"
+        className="mt-2 rounded-full border border-black/15 px-6 py-3 text-base font-semibold transition-colors hover:bg-black/[0.04] dark:border-white/20 dark:hover:bg-white/[0.06]"
+      >
+        {aboutLabel}
+      </Link>
     </div>
   );
 }
