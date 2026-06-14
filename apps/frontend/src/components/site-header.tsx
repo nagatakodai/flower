@@ -11,22 +11,22 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-10 border-b border-black/10 bg-[rgb(var(--background))]/80 backdrop-blur dark:border-white/15">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
-        <Link href="/" className="flex items-baseline gap-2">
-          <span aria-hidden="true" className="text-xl">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:py-4">
+        <Link href="/" className="flex min-w-0 items-baseline gap-1.5 sm:gap-2">
+          <span aria-hidden="true" className="text-lg sm:text-xl">
             🌸
           </span>
-          <span className="text-xl font-bold tracking-tight sm:text-2xl">
+          <span className="truncate text-lg font-bold tracking-tight sm:text-2xl">
             {t("common.siteName")}
           </span>
-          <span className="hidden text-sm text-black/60 sm:inline dark:text-white/60">
+          <span className="hidden text-sm text-black/60 lg:inline dark:text-white/60">
             {t("common.tagline")}
           </span>
         </Link>
 
-        <div className="flex items-center gap-5">
-          <ul className="flex items-center gap-5 text-base font-medium">
-            <li>
+        <div className="flex shrink-0 items-center gap-3 sm:gap-5">
+          <ul className="flex items-center gap-4 text-base font-medium sm:gap-5">
+            <li className="hidden sm:block">
               <Link href="/" className="transition-opacity hover:opacity-70">
                 {t("nav.home")}
               </Link>

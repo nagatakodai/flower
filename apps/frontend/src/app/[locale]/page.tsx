@@ -38,39 +38,40 @@ function HomeContent() {
       {/* 鮮やかさを活かしつつ、文字を読みやすくする控えめな暗オーバーレイ。 */}
       <div className="absolute inset-0 bg-black/40" />
 
-      {/* テキスト：中央ぞろえ・白文字＋影で高コントラスト（高齢の方にも読みやすく）。 */}
-      <div className="relative mx-auto flex min-h-[60vh] max-w-4xl flex-col items-center justify-center gap-6 px-4 py-16 text-center sm:min-h-[72vh] sm:py-24">
+      {/* テキスト：中央ぞろえ・白文字＋影で高コントラスト（高齢の方にも読みやすく）。
+          スマホでは高さ・余白・文字を控えめにして縦長になりすぎないようにする。 */}
+      <div className="relative mx-auto flex min-h-[58svh] max-w-4xl flex-col items-center justify-center gap-4 px-4 py-12 text-center sm:min-h-[72vh] sm:gap-6 sm:py-24">
         <span
-          className="rounded-full border border-white/50 bg-white/15 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-white backdrop-blur"
+          className="rounded-full border border-white/50 bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white backdrop-blur sm:px-4 sm:py-1.5 sm:text-sm"
           style={TEXT_SHADOW}
         >
           {t("badge")}
         </span>
 
         <h1
-          className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl"
+          className="text-3xl font-bold leading-snug tracking-tight text-white sm:text-5xl lg:text-6xl"
           style={TEXT_SHADOW}
         >
           {t("title")}
         </h1>
 
         <p
-          className="max-w-2xl text-lg font-medium leading-relaxed text-white/95 sm:text-xl"
+          className="max-w-2xl text-base font-medium leading-relaxed text-white/95 sm:text-xl"
           style={TEXT_SHADOW}
         >
           {t("subtitle")}
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
           <Link
             href="/products"
-            className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg transition-opacity hover:opacity-90"
+            className="rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground shadow-lg transition-opacity hover:opacity-90 sm:py-4"
           >
             {t("ctaProducts")}
           </Link>
           <Link
             href="/products"
-            className="rounded-full border border-white/70 bg-white/15 px-8 py-4 text-base font-semibold text-white shadow-lg backdrop-blur transition-colors hover:bg-white/25"
+            className="hidden rounded-full border border-white/70 bg-white/15 px-8 py-3.5 text-base font-semibold text-white shadow-lg backdrop-blur transition-colors hover:bg-white/25 sm:block sm:py-4"
           >
             {t("ctaSecondary")}
           </Link>
