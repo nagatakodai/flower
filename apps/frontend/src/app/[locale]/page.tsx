@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -18,47 +17,53 @@ function HomeContent() {
   const t = useTranslations("home");
 
   return (
-    <section className="grid items-center gap-8 py-10 sm:py-16 md:grid-cols-2 md:gap-12">
-      {/* テキスト */}
-      <div className="flex flex-col items-start gap-6 text-left">
-        <span className="rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-primary">
+    // 左右いっぱい（全幅）のファーストビュー。最大幅コンテナの外へはみ出させる。
+    <section className="relative left-1/2 -mt-8 w-screen -translate-x-1/2 overflow-hidden">
+      {/* 背景動画：軽量ループ。音声なし・自動再生・スマホ対応。 */}
+      <video
+        className="absolute inset-0 h-full w-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/hero-poster.jpg"
+        aria-hidden="true"
+      >
+        <source src="/hero.mp4" type="video/mp4" />
+      </video>
+
+      {/* 明るい映像の上で文字を読みやすくする、左を濃くした白系オーバーレイ。 */}
+      <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/65 to-white/25" />
+
+      {/* テキスト：濃色で高コントラスト（高齢のお客様にも読みやすく）。 */}
+      <div className="relative mx-auto flex min-h-[60vh] max-w-6xl flex-col items-start justify-center gap-6 px-4 py-16 text-left sm:min-h-[72vh] sm:py-24">
+        <span className="rounded-full border border-primary/40 bg-white/80 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-primary shadow-sm">
           {t("badge")}
         </span>
 
-        <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+        <h1 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight text-neutral-900 sm:text-6xl">
           {t("title")}
         </h1>
 
-        <p className="text-lg leading-relaxed text-black/70 dark:text-white/70">
+        <p className="max-w-xl text-lg font-medium leading-relaxed text-neutral-800 sm:text-xl">
           {t("subtitle")}
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/products"
-            className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            className="rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
           >
             {t("ctaProducts")}
           </Link>
           <Link
             href="/products"
-            className="rounded-full border border-black/15 px-8 py-4 text-base font-semibold transition-colors hover:bg-black/[0.04] dark:border-white/20 dark:hover:bg-white/[0.06]"
+            className="rounded-full border border-neutral-400 bg-white/80 px-8 py-4 text-base font-semibold text-neutral-900 shadow-sm transition-colors hover:bg-white"
           >
             {t("ctaSecondary")}
           </Link>
         </div>
-      </div>
-
-      {/* ファーストビュー画像（スマホでは上に表示） */}
-      <div className="relative order-first aspect-[4/5] w-full overflow-hidden rounded-2xl border border-black/10 bg-black/[0.04] shadow-sm md:order-last md:aspect-[4/5] dark:border-white/15 dark:bg-white/[0.04]">
-        <Image
-          src="/hero.jpg"
-          alt={t("heroAlt")}
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover object-center"
-        />
       </div>
     </section>
   );
