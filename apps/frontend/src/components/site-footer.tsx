@@ -15,8 +15,8 @@ export function SiteFooter() {
 
   return (
     <footer>
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-2 px-4 py-5 text-center">
+        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm font-medium">
           <li>
             <Link href="/" className="transition-opacity hover:opacity-70">
               {t("nav.home")}

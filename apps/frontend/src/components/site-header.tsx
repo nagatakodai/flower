@@ -12,7 +12,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-10 border-b border-black/10 bg-[rgb(var(--background))]/80 backdrop-blur dark:border-white/15">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:py-4">
-        <Link href="/" className="flex min-w-0 items-baseline gap-1.5 sm:gap-2">
+        <Link href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <span aria-hidden="true" className="text-lg sm:text-xl">
             🌸
           </span>
