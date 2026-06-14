@@ -11,7 +11,7 @@
   "nav": {
     "home": "Home",
     "products": "Shop",
-    "column": "Column",
+    "column": "Chairman's Column",
     "about": "About us"
   },
   "language": {
@@ -54,7 +54,7 @@
     "backHome": "Back to home"
   },
   "column": {
-    "title": "Column",
+    "title": "Chairman's Column",
     "metaDescription": "Tips and stories on enjoying and caring for potted flowers.",
     "body": "Articles and tips on choosing, displaying, and caring for potted flowers are coming soon."
   },

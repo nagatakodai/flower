@@ -11,7 +11,7 @@
   "nav": {
     "home": "首页",
     "products": "全部商品",
-    "column": "专栏",
+    "column": "理事长专栏",
     "about": "关于我们"
   },
   "language": {
@@ -54,7 +54,7 @@
     "backHome": "返回首页"
   },
   "column": {
-    "title": "专栏",
+    "title": "理事长专栏",
     "metaDescription": "分享盆花的赏玩与养护小贴士的专栏。",
     "body": "关于盆花的挑选、摆放与养护的专栏文章即将上线，敬请期待。"
   },
