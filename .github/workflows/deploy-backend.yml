@@ -1,0 +1,86 @@
+name: バックエンドのデプロイ
+
+# Medusa バックエンドのコンテナをビルドし、Artifact Registry にプッシュして
+# Cloud Run にデプロイします。バックエンドのコードまたはそのインフラの変更が
+# main に取り込まれたときにトリガーされます。
+#
+# データベースのマイグレーションはここでは実行しません。コンテナの起動時に
+# エントリポイントで実行されます (apps/backend の Dockerfile / start スクリプトを参照)。
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/backend/**"
+      - "infra/terraform/**"
+      - ".github/workflows/deploy-backend.yml"
+
+# Workload Identity Federation によるキーレス認証に必要です。
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
+
+env:
+  GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  GCP_REGION: ${{ secrets.GCP_REGION }}
+  AR_REPO: medusa
+  SERVICE: medusa-backend
+
+jobs:
+  deploy:
+    name: Cloud Run へのビルドとデプロイ
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: チェックアウト
+        uses: actions/checkout@v4
+
+      # GCP へのキーレス認証。プロバイダーとサービスアカウントは
+      # Terraform によって構成されます (Workload Identity Federation)。
+      - name: Google Cloud への認証
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Cloud SDK のセットアップ
+        uses: google-github-actions/setup-gcloud@v2
+
+      # 完全修飾のイメージパスを一度だけ算出して再利用します。
+      - name: イメージパスの解決
+        id: image
+        run: |
+          IMAGE="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT_ID}/${AR_REPO}/medusa-backend"
+          echo "image=${IMAGE}" >> "$GITHUB_OUTPUT"
+
+      # このリージョンの Artifact Registry に Docker が認証できるようにします。
+      - name: Artifact Registry 向けに Docker を設定
+        run: gcloud auth configure-docker "${GCP_REGION}-docker.pkg.dev" --quiet
+
+      - name: イメージのビルド
+        run: |
+          docker build \
+            --tag "${{ steps.image.outputs.image }}:${GITHUB_SHA}" \
+            --tag "${{ steps.image.outputs.image }}:latest" \
+            apps/backend
+
+      - name: イメージのプッシュ
+        run: |
+          docker push "${{ steps.image.outputs.image }}:${GITHUB_SHA}"
+          docker push "${{ steps.image.outputs.image }}:latest"
+
+      # ビルドしたばかりの、イミュータブルな (SHA で固定された) イメージをデプロイします。
+      # ランタイム設定 (環境変数、シークレット、Cloud SQL 接続、VPC コネクタ、
+      # サービスアカウント) は Terraform で管理されており、このステップでは
+      # サービスを新しいイメージへ進めるだけです。
+      - name: Cloud Run へのデプロイ
+        run: |
+          gcloud run deploy "${SERVICE}" \
+            --image "${{ steps.image.outputs.image }}:${GITHUB_SHA}" \
+            --region "${GCP_REGION}" \
+            --quiet

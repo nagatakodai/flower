@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.medusa
+build
+dist
+coverage
+.turbo
+.vercel
+pnpm-lock.yaml
+
+# Terraform
+infra/terraform/.terraform
+*.tfstate
+*.tfstate.*

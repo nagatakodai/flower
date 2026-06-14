@@ -1,0 +1,45 @@
+name: CI
+
+# すべてのプルリクエストと、main 以外のブランチへのプッシュで実行されます。
+# Turborepo を使ってモノレポ全体を Lint + ビルドし、フロントエンドと
+# バックエンドをまとめて検証します。
+on:
+  pull_request:
+  push:
+    branches-ignore:
+      - main
+
+# 同一 ref で後続の実行が始まったら古い実行をキャンセルし、CI 時間を節約します。
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-build:
+    name: Lint とビルド
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: チェックアウト
+        uses: actions/checkout@v4
+
+      - name: pnpm のセットアップ
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - name: Node のセットアップ
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # 新規テンプレートではまだロックファイルが存在しない場合があるため、
+      # ロックファイルの固定を必須にはしていません。運用が確立したリポジトリでは、
+      # 再現性のあるインストールのために --frozen-lockfile に切り替えられます。
+      - name: 依存関係のインストール
+        run: pnpm install --frozen-lockfile=false
+
+      - name: Lint とビルド (Turborepo)
+        run: pnpm turbo run lint build

@@ -1,0 +1,87 @@
+name: Terraform
+
+# Terraform の IaC を検証します。プルリクエストではフォーマットをチェックし、
+# バックエンドなしで初期化したうえで構成を検証します。main へのプッシュでは、
+# 状況確認のために任意で plan を生成します。
+#
+# 注意: ここでは `terraform apply` を意図的に自動化していません。インフラ変更の
+# 適用は、本番リソースへの誤った破壊的変更を避けるため、メンテナーが手動/ローカルで
+# (または承認ゲート付きの専用パイプライン経由で) 行います。
+on:
+  pull_request:
+    paths:
+      - "infra/terraform/**"
+      - ".github/workflows/terraform.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "infra/terraform/**"
+      - ".github/workflows/terraform.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: infra/terraform
+
+jobs:
+  validate:
+    name: フォーマット・初期化・検証
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: チェックアウト
+        uses: actions/checkout@v4
+
+      - name: Terraform のセットアップ
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform フォーマットチェック
+        run: terraform fmt -check -recursive
+
+      # 検証のみ: リモートバックエンドや認証情報は不要です。
+      - name: Terraform Init
+        run: terraform init -backend=false
+
+      - name: Terraform Validate
+        run: terraform validate
+
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # main へのプッシュ時のみ、かつ検証が通過した後に実行されます。これは参考用で、
+    # plan を提示するだけで何も適用しません。
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: チェックアウト
+        uses: actions/checkout@v4
+
+      - name: Google Cloud への認証
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Terraform のセットアップ
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        run: terraform init
+
+      # 設定済みのプロジェクト/リージョンに対して plan を実行します。plan が実際の
+      # 対象環境を反映するよう、これらを TF 変数として渡します。
+      - name: Terraform Plan
+        env:
+          TF_VAR_project_id: ${{ secrets.GCP_PROJECT_ID }}
+          TF_VAR_region: ${{ secrets.GCP_REGION }}
+        run: terraform plan -no-color -input=false

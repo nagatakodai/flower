@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "/mnt/c/Users/strad/development/ec/logs/.340510c5ec9dbab2cc3ec64ae2e6a61adb1f58bc-audit.json",
+    "files": [
+        {
+            "date": 1781443796383,
+            "name": "/mnt/c/Users/strad/development/ec/logs/mcp-puppeteer-2026-06-14.log",
+            "hash": "2797825995797d3bbbbc7b9cc8ae32dd3bc26bc1146ef6086ebcde9e6a2ccd13"
+        }
+    ],
+    "hashType": "sha256"
+}

@@ -1,0 +1,55 @@
+# =============================================================================
+# Medusa v2 バックエンド用のローカル開発データストア。
+#
+# この compose ファイルは Postgres と Redis のみを実行する。Medusa アプリ本体は
+# `pnpm dev` でホスト上で実行する。認証情報は環境変数の定義（.env.template）に
+# あるローカルのデフォルト値と一致している:
+#   DATABASE_URL=postgres://medusa:medusa@localhost:5432/medusa
+#   REDIS_URL=redis://localhost:6379
+#
+# 使い方:
+#   docker compose up -d        # postgres + redis を起動
+#   pnpm db:setup               # db を作成（必要な場合）+ マイグレーション実行
+#   pnpm dev                    # バックエンドを :9000 で起動
+#   docker compose down         # 停止（-v を付けるとデータボリュームを削除）
+# =============================================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: medusa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medusa
+      POSTGRES_PASSWORD: medusa
+      POSTGRES_DB: medusa
+    ports:
+      - "5432:5432"
+    volumes:
+      - medusa-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medusa -d medusa"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    container_name: medusa-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - medusa-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  medusa-postgres-data:
+  medusa-redis-data:

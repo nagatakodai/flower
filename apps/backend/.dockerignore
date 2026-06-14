@@ -1,0 +1,24 @@
+# 依存関係 / ビルド成果物
+node_modules
+.medusa
+dist
+build
+coverage
+
+# 環境ファイル（シークレットは実行時に注入される）
+.env
+.env.*
+!.env.template
+
+# バージョン管理 / エディタ / OS のノイズ
+.git
+.gitignore
+.gitkeep
+.vscode
+.idea
+*.log
+.DS_Store
+
+# ローカル専用のツール
+docker-compose.yml
+README.md

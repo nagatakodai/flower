@@ -1,0 +1,31 @@
+# terraform.tfvars にコピーし、実際の値を記入する。
+# `terraform.tfvars` は gitignore 対象。実際の値は決してコミットしないこと。
+
+# --- 必須 ---
+project_id = "my-gcp-project-id"
+
+# Workload Identity Federation 経由でのデプロイを許可する GitHub リポジトリ(owner/repo)。
+github_repo = "my-org/ec-template"
+
+# --- リージョン(デフォルトは asia-northeast1)---
+region = "asia-northeast1"
+
+# --- コンテナイメージ ---
+# 空のままにすると REGION-docker.pkg.dev/PROJECT/medusa/medusa-backend:latest を導出する。
+# または CI が既にプッシュ済みの明示的なタグ / ダイジェストを固定指定する:
+# cloud_run_image = "asia-northeast1-docker.pkg.dev/my-gcp-project-id/medusa/medusa-backend:latest"
+cloud_run_image = ""
+
+# --- アプリケーション設定 / CORS ---
+# デプロイ済みのフロントエンド(Vercel)とバックエンドの URL を指すように設定する。
+store_cors         = "https://your-frontend.vercel.app"
+admin_cors         = "https://medusa-backend-xxxxxxxx-an.a.run.app"
+auth_cors          = "https://your-frontend.vercel.app,https://medusa-backend-xxxxxxxx-an.a.run.app"
+medusa_backend_url = "https://medusa-backend-xxxxxxxx-an.a.run.app"
+
+# --- サイジング(任意の上書き)---
+# db_tier                = "db-f1-micro"
+# db_deletion_protection = false
+# redis_memory_size_gb   = 1
+# min_instances          = 0
+# max_instances          = 3

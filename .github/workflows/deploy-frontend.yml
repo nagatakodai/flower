@@ -1,0 +1,56 @@
+name: フロントエンドのデプロイ
+
+# Vercel CLI を使って Next.js のフロントエンドを Vercel にデプロイします。
+# フロントエンドのコードが main に取り込まれたときにトリガーされます。
+#
+# 代替手段: このリポジトリを Vercel のネイティブな Git 連携
+# (Vercel ダッシュボード -> Project -> Settings -> Git) に接続し、プロジェクトの
+# Root Directory を "apps/frontend" に設定すると、Vercel がプッシュのたびに
+# 自動でビルド・デプロイします。その場合このワークフローは任意となり、
+# 削除して構いません。CI 主導のデプロイを好む場合 (例: CI ワークフローを通過条件に
+# したい、または Git 連携なしでモノレポからデプロイしたい場合) にのみ残してください。
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/frontend/**"
+      - ".github/workflows/deploy-frontend.yml"
+
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    name: Vercel へのビルドとデプロイ
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: チェックアウト
+        uses: actions/checkout@v4
+
+      - name: Node のセットアップ
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Vercel CLI のインストール
+        run: npm i -g vercel@latest
+
+      # プロジェクト設定と本番環境の env を Vercel から .vercel/ に取得します。
+      - name: Vercel 環境の取得
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      # --prebuilt でデプロイできるよう、本番環境でローカルにビルドします。
+      - name: プロジェクトのビルド
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      # プリビルド済みの成果物をアップロードし、本番に昇格します。
+      - name: Vercel へのデプロイ
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}

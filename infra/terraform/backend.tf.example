@@ -1,0 +1,16 @@
+# リモートステートのバックエンド(チーム / CI 利用では推奨)。
+#
+# 1. ステート用の GCS バケットを作成する(初回のみ、Terraform 管理外で実施):
+#      gcloud storage buckets create gs://<PROJECT_ID>-tf-state \
+#        --location=asia-northeast1 --uniform-bucket-level-access
+#      gcloud storage buckets update gs://<PROJECT_ID>-tf-state --versioning
+#
+# 2. このファイルを backend.tf にコピーし、バケット名を記入してから実行する:
+#      terraform init -migrate-state
+#
+# terraform {
+#   backend "gcs" {
+#     bucket = "<PROJECT_ID>-tf-state"
+#     prefix = "ec-template/infra/terraform"
+#   }
+# }

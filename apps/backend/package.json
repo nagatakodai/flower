@@ -1,0 +1,43 @@
+{
+  "name": "@ec/backend",
+  "version": "0.1.0",
+  "description": "eコマーステンプレートのモノレポ向けの Medusa v2 バックエンド（自己完結型）。",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "medusa build",
+    "start": "medusa start",
+    "dev": "medusa develop",
+    "db:migrate": "medusa db:migrate",
+    "db:setup": "medusa db:create || true && medusa db:migrate",
+    "seed": "medusa exec ./src/scripts/seed.ts",
+    "lint": "echo \"(backend) lint は設定されていません\" && exit 0",
+    "test": "echo \"(backend) テストは設定されていません\" && exit 0"
+  },
+  "dependencies": {
+    "@medusajs/admin-sdk": "^2.4.0",
+    "@medusajs/cache-redis": "^2.4.0",
+    "@medusajs/event-bus-local": "^2.4.0",
+    "@medusajs/event-bus-redis": "^2.4.0",
+    "@medusajs/framework": "^2.4.0",
+    "@medusajs/medusa": "^2.4.0",
+    "@medusajs/workflow-engine-redis": "^2.4.0",
+    "@mikro-orm/core": "6.4.3",
+    "@mikro-orm/knex": "6.4.3",
+    "@mikro-orm/migrations": "6.4.3",
+    "@mikro-orm/postgresql": "6.4.3",
+    "awilix": "^8.0.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@medusajs/test-utils": "^2.4.0",
+    "@swc/core": "^1.10.7",
+    "@swc/jest": "^0.2.37",
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3",
+    "vite": "^5.4.11"
+  }
+}

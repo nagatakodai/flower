@@ -1,0 +1,38 @@
+# 依存関係
+node_modules/
+
+# ビルド成果物
+.next/
+out/
+.medusa/
+build/
+dist/
+
+# ログ
+*.log
+
+# 環境変数ファイル（テンプレート / サンプルは残す）
+.env
+.env.*
+!*.example
+!*.template
+
+# テストカバレッジ
+coverage/
+
+# Turborepo
+.turbo/
+
+# OS
+.DS_Store
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!*.tfvars.example
+
+# Vercel
+.vercel

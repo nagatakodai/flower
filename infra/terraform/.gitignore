@@ -1,0 +1,18 @@
+# Local Terraform state & caches
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Real variable values & secrets (only the .example is committed)
+terraform.tfvars
+*.auto.tfvars
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Active remote-state backend (only backend.tf.example is committed)
+backend.tf
