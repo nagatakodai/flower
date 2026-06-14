@@ -33,7 +33,10 @@ export default async function ColumnPage({
         <span aria-hidden="true" className="text-5xl">
           🌱
         </span>
-        <p className="max-w-md text-base leading-relaxed text-black/70 dark:text-white/70">
+        <p className="text-xl font-medium text-primary">
+          {t("column.emptyTitle")}
+        </p>
+        <p className="mx-auto max-w-md text-base leading-relaxed text-black/70 dark:text-white/70">
           {t("column.body")}
         </p>
         <Link
