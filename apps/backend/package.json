@@ -23,7 +23,7 @@
     "@medusajs/cli": "^2.4.0",
     "@medusajs/dashboard": "^2.4.0",
     "@medusajs/event-bus-local": "^2.4.0",
-    "@medusajs/event-bus-redis": "^2.4.0",
+    "@medusajs/event-bus-redis": "^2.16.0",
     "@medusajs/framework": "^2.4.0",
     "@medusajs/medusa": "^2.4.0",
     "@medusajs/workflow-engine-redis": "^2.4.0",
