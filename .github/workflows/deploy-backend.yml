@@ -54,7 +54,7 @@ jobs:
           service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
 
       - name: Cloud SDK のセットアップ
-        uses: google-github-actions/setup-gcloud@v2
+        uses: google-github-actions/setup-gcloud@v3
 
       # 完全修飾のイメージパスを一度だけ算出して再利用します。
       - name: イメージパスの解決
